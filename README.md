@@ -10,10 +10,12 @@
 
 ## Zum Kopieren
 
+- [Persönliche Pi-Anweisung](beispiele/APPEND_SYSTEM.md) · Den Text bei Bedarf an die eigene Datei `~/.pi/agent/APPEND_SYSTEM.md` anhängen.
 - [Projektregel für Fundstellen](beispiele/projektregel.md)
 - [Lokale Suchroutine als Skill](beispiele/cli-suche/SKILL.md)
 - [CodeGraph im Python-Beispiel einrichten und vergleichen](codegraph/README.md)
 - [Downloads für Hindsight und Karakeep](beispiele/images.yaml) · Im Ordner der heruntergeladenen Datei `docker compose -f images.yaml --profile hindsight pull` oder `docker compose -f images.yaml --profile karakeep pull` ausführen. Die Datei enthält ausschließlich die Image-Liste für den Download.
+- [Lokales Laya für Hindsight](beispiele/hindsight-laya.env.example) · Optionale Erweiterung für ein vorhandenes Hindsight und Ollama. Den Tag mit `ollama pull laya:322m-multilingual-bf16` laden. Die Ollama-Adresse muss aus dem Hindsight-Prozess erreichbar sein.
 - [GrepAI lokal](https://github.com/yoanbernabeu/grepai) · [Hindsight](https://github.com/hindsightai/hindsight) · [Karakeep](https://github.com/karakeep-app/karakeep)
 
 Das kleine Python-Werkzeug listet interne Dateiverweise in den Markdown-Dokumenten dieses Repos und findet fehlende Ziele. Es läuft mit Python 3.9 oder neuer und verwendet die Standardbibliothek.
