@@ -10,6 +10,8 @@
 
 ## Zum Kopieren
 
+[Einrichtung nach Themen](setup/README.md) · [GrepAI](grepai/README.md) · [Hindsight](hindsight/README.md) · [Karakeep](karakeep/README.md)
+
 - [Persönliche Pi-Anweisung](beispiele/APPEND_SYSTEM.md) · Den Text bei Bedarf an die eigene Datei `~/.pi/agent/APPEND_SYSTEM.md` anhängen.
 - [Projektregel für Fundstellen](beispiele/projektregel.md)
 - [Lokale Suchroutine als Skill](beispiele/cli-suche/SKILL.md)
