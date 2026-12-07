@@ -7,6 +7,7 @@ services:
       LLAMA_ARG_PORT: "8080"
       LLAMA_ARG_HF_REPO: bartowski/google_gemma-4-E2B-it-GGUF
       LLAMA_ARG_HF_FILE: google_gemma-4-E2B-it-Q4_K_M.gguf
+      LLAMA_ARG_MMPROJ_AUTO: "false"
       LLAMA_ARG_CTX_SIZE: "8192"
     volumes:
       - models:/root/.cache/huggingface

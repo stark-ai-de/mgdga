@@ -2,7 +2,7 @@
 
 Begleitmaterial zum Vortrag von Marcel Mayer (stark AI). Alle Beispiele lassen sich im Browser nachlesen. Wer etwas selbst ausprobieren möchte, kann bei einem einzelnen Thema einsteigen.
 
-- **Den Agenten einrichten.** Unter [Pi und T3 auf macOS](setup/README.md) stehen Installation, Modellwahl und die Beispiele für Context7, CLI-Werkzeuge und Git-Worktrees.
+- **Den Agenten einrichten.** Die [Setup-Anleitung](setup/README.md) zeigt Anmeldung und Modellwahl am Beispiel von Pi sowie die Befehle für Context7, Codesuche und Git-Worktrees.
 - **Dem Agenten Anweisungen geben.** Die [persönliche Belegregel](beispiele/APPEND_SYSTEM.md) ergänzt das Pi-Profil. Die [Projektregel](beispiele/projektregel.md) gehört in die `AGENTS.md` eines Projekts. Der [Skill `cli-suche`](beispiele/cli-suche/SKILL.md) bündelt eine wiederverwendbare Suchroutine.
 - **Code finden.** [CodeGraph](codegraph/README.md) ermittelt die direkten Aufrufer einer Funktion. [GrepAI](grepai/README.md) findet den passenden Codeausschnitt anhand einer Frage.
 - **Projektwissen wiederfinden.** [Hindsight](hindsight/README.md) speichert Entscheidungen in einer Projektbank. [Karakeep](karakeep/README.md) archiviert Originalquellen.
