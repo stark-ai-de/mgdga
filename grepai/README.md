@@ -7,7 +7,7 @@ brew install yoanbernabeu/tap/grepai
 ollama pull bge-m3
 ```
 
-In der Wurzel des [Material-Checkouts](../README.md#das-python-beispiel-aus-dem-vortrag) den Index anlegen. Das Terminal für den Watcher offen lassen.
+In der Wurzel des [Material-Checkouts](../README.md#lokale-kopie) den Index anlegen. Das Terminal für den Watcher offen lassen.
 
 ```sh
 grepai init --provider ollama --model bge-m3 --backend gob

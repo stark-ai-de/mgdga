@@ -1,6 +1,6 @@
 # Originalquellen mit Karakeep wiederfinden
 
-Der [Compose-Stack](compose.yaml) startet Karakeep, einen Browser für die Archivierung und Meilisearch. Die Befehle beginnen in der Wurzel des [Material-Checkouts](../README.md#das-python-beispiel-aus-dem-vortrag) und benötigen Docker Compose und einen freien Port 3000.
+Der [Compose-Stack](compose.yaml) startet Karakeep, einen Browser für die Archivierung und Meilisearch. Die Befehle beginnen in der Wurzel des [Material-Checkouts](../README.md#lokale-kopie) und benötigen Docker Compose und einen freien Port 3000.
 
 ```sh
 cd karakeep

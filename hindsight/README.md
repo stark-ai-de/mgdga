@@ -1,6 +1,6 @@
 # Projektentscheidungen mit Hindsight wiederfinden
 
-Der [Compose-Stack](compose.yaml) startet Hindsight und llama.cpp. Beim ersten Start lädt llama.cpp das Modell (rund 3,5 GB). Für die folgenden Befehle in der Wurzel des [Material-Checkouts](../README.md#das-python-beispiel-aus-dem-vortrag) werden Docker Compose und freie Ports 8888 und 9999 benötigt.
+Der [Compose-Stack](compose.yaml) startet Hindsight und llama.cpp. Beim ersten Start lädt llama.cpp das Modell (rund 3,5 GB). Für die folgenden Befehle in der Wurzel des [Material-Checkouts](../README.md#lokale-kopie) werden Docker Compose und freie Ports 8888 und 9999 benötigt.
 
 ```sh
 docker compose -f hindsight/compose.yaml up -d

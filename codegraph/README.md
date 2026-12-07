@@ -2,7 +2,7 @@
 
 Im [Python-Beispiel](../tools/repo_links.py#L33-L43) sammelt `link_inventory` in Zeile 35 die Linkziele. In Zeile 41 verwendet `missing_links` dieselbe Funktion, um fehlende Dateien zu melden.
 
-Die folgenden Befehle bauen in der Wurzel des [Material-Checkouts](../README.md#das-python-beispiel-aus-dem-vortrag) einen lokalen Index und fragen die Aufrufer ab.
+Die folgenden Befehle bauen in der Wurzel des [Material-Checkouts](../README.md#lokale-kopie) einen lokalen Index und fragen die Aufrufer ab.
 
 ```sh
 npm install -g @colbymchenry/codegraph@1.6.7
