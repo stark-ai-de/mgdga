@@ -18,9 +18,9 @@ Wer [T3 Code](https://github.com/pingdotgg/t3code/releases) verwendet, aktiviert
 
 Pi lädt die Projektkonfiguration in einem als vertrauenswürdig bestätigten Checkout. Beim ersten Start von `pi` im Projektordner die Vertrauensabfrage bestätigen. Dann berücksichtigt auch `pi mcp list` die lokalen Server.
 
-- **Persönliche Anweisung.** Die [Belegregel](../beispiele/APPEND_SYSTEM.md) an `~/.pi/agent/APPEND_SYSTEM.md` anhängen. Eine neue Pi-Sitzung lädt sie. Eine gleichnamige Datei im Ordner `.pi/` des vertrauten Startverzeichnisses hat Vorrang.
-- **Projektregel.** Die [Vorlage](../beispiele/projektregel.md) an die `AGENTS.md` des Projekts anpassen.
-- **Suchroutine.** Die [Skill-Datei](../beispiele/cli-suche/SKILL.md) unter `.agents/skills/cli-suche/SKILL.md` im Projekt ablegen. In Pi `/reload` ausführen. Im Material-Checkout passt der Auftrag `/skill:cli-suche Finde die Aufrufe von local_targets.` [Weitere Skills von stark AI](https://github.com/stark-ai-de/agent-skills)
+- Persönliche Anweisung. Die [Belegregel](../beispiele/APPEND_SYSTEM.md) an `~/.pi/agent/APPEND_SYSTEM.md` anhängen. Eine neue Pi-Sitzung lädt sie. Eine gleichnamige Datei im Ordner `.pi/` des vertrauten Startverzeichnisses hat Vorrang.
+- Projektregel. Die [Vorlage](../beispiele/projektregel.md) an die `AGENTS.md` des Projekts anpassen.
+- Suchroutine. Die [Skill-Datei](../beispiele/cli-suche/SKILL.md) unter `.agents/skills/cli-suche/SKILL.md` im Projekt ablegen. In Pi `/reload` ausführen. Im Material-Checkout passt der Auftrag `/skill:cli-suche Finde die Aufrufe von local_targets.` [Weitere Skills von stark AI](https://github.com/stark-ai-de/agent-skills)
 
 ## Code im Material-Checkout suchen
 
