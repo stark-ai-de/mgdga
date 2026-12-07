@@ -1,30 +1,23 @@
-# CodeGraph im eigenen Checkout
+# Wer ruft `local_targets` direkt auf?
 
-Die freiwillige Vorführung nutzt zwei frische Pi-Sitzungen. Gleicher Git-Stand, Provider, Modell, Effort und Wortlaut machen die Suchwege vergleichbar.
+Im [Python-Beispiel](../tools/repo_links.py#L33-L43) sammelt `link_inventory` in Zeile 35 die Linkziele. In Zeile 41 verwendet `missing_links` dieselbe Funktion, um fehlende Dateien zu melden.
 
-## Erster Lauf
-
-In der Repo-Wurzel Pi starten. Der erste Lauf verwendet die bisherige Suche im lokalen Checkout. Die Zeit vom Absenden bis zur Antwort mit einer externen Stoppuhr erfassen. Folgenden Prompt für beide Läufe verwenden.
-
-> Welche Funktionen in tools/repo_links.py rufen local_targets direkt auf? Zeige pro Treffer Dateipfad, Zeile und den Zweck des Aufrufers. Bestätige die Fundstellen im Checkout. Lass den Arbeitsstand unverändert.
-
-## CodeGraph lokal anschließen
+Die folgenden Befehle bauen in der Wurzel des [Material-Checkouts](../README.md#das-python-beispiel-aus-dem-vortrag) einen lokalen Index und fragen die Aufrufer ab.
 
 ```sh
 npm install -g @colbymchenry/codegraph@1.6.7
 CODEGRAPH_TELEMETRY=0 codegraph init --yes --local-only .
 codegraph status . --json
+codegraph callers local_targets --path . --json
+```
+
+Wer die Suche in Pi verwenden möchte, registriert den Index für diesen Checkout. In einer laufenden, vertrauten Pi-Sitzung die Konfiguration mit `/reload` neu laden.
+
+```sh
 pi mcp add --local codegraph -- codegraph serve --mcp --path . --no-telemetry
 pi mcp list
 ```
 
-## Zweiter Lauf
+> Welche Funktionen in tools/repo_links.py rufen local_targets direkt auf? Zeige pro Treffer Dateipfad, Zeile und den Zweck des Aufrufers. Bestätige die Fundstellen im Checkout. Lass den Arbeitsstand unverändert.
 
-Eine frische Pi-Sitzung im selben Checkout öffnen. Im vertrauten Projekt die verfügbaren CodeGraph-Werkzeuge prüfen. Den identischen Prompt senden und mit derselben Stoppuhr messen. Fundstellen, Werkzeugaufrufe und Zeit nebeneinanderlegen. Ein einzelner Vergleich zeigt den Ablauf auf diesem Gerät. Den Indexaufbau als eigene Vorbereitungszeit ausweisen.
-
-Bei Bedarf die Treffer direkt im Index und in der Datei öffnen.
-
-```sh
-codegraph callers local_targets --path . --json
-rg -n 'local_targets\(' tools/repo_links.py
-```
+Die Zeiten auf der Folie sind Schätzungen. Für einen eigenen Zeitvergleich dieselbe Frage vor und nach der Anbindung in je einer frischen Pi-Sitzung stellen. Checkout, Modell und Denkstufe beibehalten, den Indexaufbau separat messen. [CodeGraph 1.6.7](https://github.com/colbymchenry/codegraph/tree/v1.6.7)

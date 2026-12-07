@@ -1,20 +1,28 @@
-# Lokales Projektgedächtnis mit Hindsight
+# Projektentscheidungen mit Hindsight wiederfinden
 
-Der [Compose-Stack](compose.yaml) startet Hindsight und einen lokalen llama.cpp-Modellserver. Der erste Start lädt das GGUF-Modell (ca. 3,5 GB laut Herstellerbeispiel). Docker Compose und freie Ports 8888 und 9999 werden benötigt.
+Der [Compose-Stack](compose.yaml) startet Hindsight und llama.cpp. Beim ersten Start lädt llama.cpp das Modell (rund 3,5 GB). Für die folgenden Befehle in der Wurzel des [Material-Checkouts](../README.md#das-python-beispiel-aus-dem-vortrag) werden Docker Compose und freie Ports 8888 und 9999 benötigt.
 
 ```sh
-docker compose -f hindsight/compose.yaml pull
 docker compose -f hindsight/compose.yaml up -d
 docker compose -f hindsight/compose.yaml ps
 ```
 
-Die Weboberfläche unter `http://localhost:9999` öffnen und eine eigene Bank mit der ID `mgdga` verwenden. Für einen anderen Banknamen die URL unten anpassen. Das lokale Modell ist über eine OpenAI-kompatible Schnittstelle erreichbar. Der Service-Name `llama` in der Konfiguration verweist auf den lokalen Container.
+Unter `http://localhost:9999` eine Bank mit der ID `mgdga` anlegen und eine ausgewählte Projektentscheidung mit ihrem Ursprung hinterlegen. Die folgenden Befehle verbinden Pi im gewünschten Projekt mit dieser Bank.
 
 ```sh
 pi mcp add --local hindsight --url http://127.0.0.1:8888/mcp/mgdga/
 pi mcp list
 ```
 
-Eine ausdrücklich zum Speichern ausgewählte Projektentscheidung kann in der Weboberfläche mit ihrem Ursprung geöffnet werden. Fürs spätere Weiterarbeiten `docker compose -f hindsight/compose.yaml stop` verwenden. Bank und Modell liegen in den Docker-Volumes.
+Bei einer anderen Bank-ID den letzten Pfadabschnitt anpassen. Mit `docker compose -f hindsight/compose.yaml stop` im Material-Checkout die Dienste anhalten. Die Volumes behalten Bank und Modell. [Hindsight · Compose-Vorlage](https://github.com/hindsightai/hindsight/blob/v1.2.1/docker/docker-compose/local-llm/docker-compose.yaml) · [MCP pro Bank](https://github.com/hindsightai/hindsight/blob/v1.2.1/hindsight-docs/docs/developer/mcp-server.md)
 
-[Hindsight · lokaler Modellserver](https://github.com/hindsightai/hindsight/blob/v1.2.1/docker/docker-compose/local-llm/docker-compose.yaml) · [MCP pro Bank](https://github.com/hindsightai/hindsight/blob/v1.2.1/hindsight-docs/docs/developer/mcp-server.md)
+## Treffer mit Laya sortieren
+
+Für diese Erweiterung auf dem Mac `ollama pull laya:322m-multilingual-bf16` ausführen. Der Versuch im Vortrag lief mit Ollama 0.40.21. Unter `services.hindsight` bindet diese Ergänzung die Vorlage in die lokale Compose-Datei ein.
+
+```yaml
+    env_file:
+      - ../beispiele/hindsight-laya.env.example
+```
+
+Den Hindsight-Dienst mit `docker compose -f hindsight/compose.yaml up -d hindsight` neu erstellen. Die [Umgebungsvorlage](../beispiele/hindsight-laya.env.example) verwendet für Docker Desktop auf macOS `host.docker.internal:11434`. Ollama muss dort aus dem Container erreichbar sein. [Laya · Modell-Tag](https://ollama.com/library/laya:322m-multilingual-bf16) · [Hindsight · Decision Models](https://github.com/hindsightai/hindsight/blob/v1.2.1/hindsight-docs/docs/developer/decision-models.mdx)
