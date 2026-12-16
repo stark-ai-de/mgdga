@@ -13,11 +13,11 @@ def local_targets(document: Path, root: Path):
     fence = None
     for line in document.read_text(encoding="utf-8").splitlines():
         stripped = line.lstrip()
+        marker = re.match(r"`{3,}|~{3,}", stripped)
         if fence:
-            if stripped.startswith(fence) and not stripped[len(fence):].strip():
+            if marker and marker.group().startswith(fence) and not stripped[marker.end():].strip():
                 fence = None
             continue
-        marker = re.match(r"`{3,}|~{3,}", stripped)
         if marker:
             fence = marker.group()
             continue
